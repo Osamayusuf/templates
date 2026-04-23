@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Post - ESCHOLAR</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --navy: #18224b;
+      --navy-soft: #202b5b;
+      --bg: #f6f6f6;
+      --panel: #ffffff;
+      --line: #e8e8e8;
+      --danger: #ff140a;
+      --text: #1e2235;
+      --muted: #7f8599;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 278px;
+      background: var(--navy);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .sidebar-brand {
+      padding: 28px 28px 30px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-link {
+      display: block;
+      padding: 20px 28px;
+      color: rgba(255, 255, 255, 0.88);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.95rem;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .main {
+      flex: 1;
+      padding: 34px 40px;
+    }
+
+    .post-card {
+      background: var(--panel);
+      border: 1px solid #ececec;
+      box-shadow: 0 2px 10px rgba(15, 21, 48, 0.06);
+    }
+
+    .post-card-header {
+      background: var(--navy);
+      color: #fff;
+      padding: 16px 18px;
+      font-size: 1rem;
+      font-weight: 500;
+      border-radius: 4px 4px 0 0;
+    }
+
+    .post-card-body {
+      padding: 26px 24px 24px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 26px 42px;
+      align-items: start;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #1c2033;
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 12px 14px;
+      font: inherit;
+      background: #fff;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input[type="text"]:focus,
+    textarea:focus {
+      border-color: #8ea2ff;
+      box-shadow: 0 0 0 3px rgba(107, 140, 255, 0.14);
+    }
+
+    textarea {
+      min-height: 126px;
+      resize: vertical;
+    }
+
+    .upload-box {
+      border: 1px dashed #ccd2e3;
+      border-radius: 7px;
+      background: #fafbff;
+      padding: 18px 16px;
+    }
+
+    .upload-box input[type="file"] {
+      width: 100%;
+      font: inherit;
+      color: var(--muted);
+    }
+
+    .spacer {
+      min-height: 1px;
+    }
+
+    .publish-btn {
+      margin-top: 24px;
+      width: 100%;
+      border: none;
+      border-radius: 6px;
+      background: var(--danger);
+      color: #fff;
+      padding: 14px 18px;
+      font: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: filter 0.2s ease, transform 0.2s ease;
+    }
+
+    .publish-btn:hover {
+      filter: brightness(0.96);
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+      }
+
+      .main {
+        padding: 20px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+
+      .spacer {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">ESCHOLAR</div>
+      <a class="nav-link" href="feed.html">Feed</a>
+      <a class="nav-link active" href="create post.html">Create Post</a>
+      <a class="nav-link" href="my profile.html">My Profile</a>
+    </aside>
+
+    <main class="main">
+      <section class="post-card">
+        <div class="post-card-header">Create Blog Post</div>
+
+        <div class="post-card-body">
+          <form>
+            <div class="form-grid">
+              <div class="field full">
+                <label for="title">Post Title</label>
+                <input type="text" id="title" name="title" />
+              </div>
+
+              <div class="field full">
+                <label for="body">Article Body</label>
+                <textarea id="body" name="body"></textarea>
+              </div>
+
+              <div class="field">
+                <label for="cover-image">Upload Cover Image</label>
+                <div class="upload-box">
+                  <input type="file" id="cover-image" name="cover-image" accept="image/*" />
+                </div>
+              </div>
+
+              <div class="spacer"></div>
+
+              <div class="field">
+                <label for="tags">Tags</label>
+                <input type="text" id="tags" name="tags" />
+              </div>
+            </div>
+
+            <button class="publish-btn" type="submit">PUBLISH CONTENT</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

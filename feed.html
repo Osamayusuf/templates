@@ -1,0 +1,617 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ESCHOLAR</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      display: flex;
+      min-height: 100vh;
+      background: #f4f3f0;
+    }
+
+    .sidebar {
+      width: 280px;
+      background: #131b35;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      min-height: 100vh;
+    }
+
+    .sidebar-logo {
+      padding: 2rem 1.8rem 1.5rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .sidebar-logo h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.12em;
+    }
+
+    .sidebar-nav {
+      padding: 1rem 0;
+      flex: 1;
+    }
+
+    .nav-item {
+      display: block;
+      padding: 1rem 1.8rem;
+      color: rgba(255,255,255,0.65);
+      text-decoration: none;
+      font-size: 0.9rem;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .nav-item:hover {
+      color: #ffffff;
+      background: rgba(255,255,255,0.05);
+      padding-left: 2.2rem;
+    }
+
+    .nav-item.active {
+      color: #ffffff;
+      background: rgba(255,255,255,0.08);
+      border-left: 3px solid #6b8cff;
+    }
+
+    .main-scroll {
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .content {
+      display: flex;
+      gap: 2rem;
+      padding: 2.5rem;
+      align-items: flex-start;
+    }
+
+    .feed-column {
+      flex: 1;
+      max-width: 760px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .page-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #131b35;
+      margin-bottom: 1.2rem;
+      letter-spacing: -0.02em;
+    }
+
+    .feed-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .post-card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 1.1rem;
+      border: 1px solid #e8e6e1;
+      transition: all 0.2s;
+      animation: fadeUp 0.4s ease forwards;
+    }
+
+    .post-card:hover {
+      border-color: #6b8cff;
+      box-shadow: 0 8px 26px rgba(107,140,255,0.12);
+      transform: translateY(-1px);
+    }
+
+    .post-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.8rem;
+    }
+
+    .post-header-left {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .post-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #f0eef0;
+    }
+
+    .post-user {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .post-name {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #131b35;
+    }
+
+    .post-meta {
+      font-size: 0.78rem;
+      color: #8a8791;
+    }
+
+    .post-header-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .subscribe-chip {
+      border: none;
+      background: transparent;
+      color: #ff9e2a;
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 0.28rem 0.42rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .subscribe-chip:hover {
+      background: rgba(255, 158, 42, 0.1);
+    }
+
+    .dots-btn {
+      border: none;
+      background: transparent;
+      color: #8e93a4;
+      letter-spacing: 0.08em;
+      font-size: 0.95rem;
+      padding: 0.25rem 0.5rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .dots-btn:hover {
+      color: #2a3041;
+      background: #f0f2f8;
+    }
+
+    .post-content {
+      font-size: 0.93rem;
+      color: #3b3843;
+      line-height: 1.5;
+      margin-bottom: 0.8rem;
+    }
+
+    .post-image {
+      width: 100%;
+      height: 280px;
+      border-radius: 10px;
+      object-fit: cover;
+      margin-bottom: 0.85rem;
+      display: block;
+    }
+
+    .post-actions {
+      background: #121418;
+      border-radius: 10px;
+      padding: 0.55rem 0.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.25rem;
+      position: relative;
+    }
+
+    .engage-btn {
+      border: none;
+      background: transparent;
+      color: #b9becb;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      font-size: 0.86rem;
+      cursor: pointer;
+      padding: 0.28rem 0.4rem;
+      border-radius: 8px;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .engage-btn:hover {
+      color: #f2f5ff;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .engage-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+    }
+
+    .share-wrap {
+      position: relative;
+    }
+
+    .share-menu {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 0.55rem);
+      width: 190px;
+      background: #16191f;
+      color: #eef1f8;
+      border: 1px solid rgba(255,255,255,0.13);
+      border-radius: 12px;
+      box-shadow: 0 14px 30px rgba(0,0,0,0.35);
+      padding: 0.45rem;
+      display: none;
+      z-index: 10;
+    }
+
+    .share-menu.open {
+      display: block;
+    }
+
+    .menu-item {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: #eef1f8;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-align: left;
+      font-size: 0.92rem;
+      padding: 0.58rem 0.56rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .menu-item:hover {
+      background: rgba(255,255,255,0.1);
+    }
+
+    .menu-item svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    .auth-column {
+      width: 300px;
+      position: sticky;
+      top: 1.5rem;
+      align-self: flex-start;
+      flex-shrink: 0;
+    }
+
+    .auth-card {
+      background: #ffffff;
+      border: 1px solid #e8e6e1;
+      border-radius: 14px;
+      padding: 1.3rem;
+    }
+
+    .auth-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      color: #131b35;
+      margin-bottom: 0.85rem;
+    }
+
+    .auth-card p {
+      font-size: 0.85rem;
+      color: #777287;
+      margin-bottom: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .auth-input {
+      width: 100%;
+      border: 1px solid #e8e4eb;
+      border-radius: 9px;
+      padding: 0.7rem 0.8rem;
+      font-size: 0.85rem;
+      margin-bottom: 0.6rem;
+      background: #fdfcff;
+    }
+
+    .auth-btn {
+      width: 100%;
+      border: none;
+      border-radius: 9px;
+      padding: 0.7rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .login-btn {
+      margin-top: 0.2rem;
+      background: #1c2a5f;
+      color: #ffffff;
+      margin-bottom: 0.5rem;
+    }
+
+    .login-btn:hover { background: #152048; }
+
+    .signup-btn {
+      background: #eaf0ff;
+      color: #243f92;
+    }
+
+    .signup-btn:hover { background: #dce7ff; }
+
+    .main-scroll::-webkit-scrollbar { width: 5px; }
+    .main-scroll::-webkit-scrollbar-track { background: transparent; }
+    .main-scroll::-webkit-scrollbar-thumb { background: #ddd; border-radius: 3px; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .post-card:nth-child(1) { animation-delay: 0.05s; }
+    .post-card:nth-child(2) { animation-delay: 0.1s; }
+    .post-card:nth-child(3) { animation-delay: 0.15s; }
+
+    @media (max-width: 1100px) {
+      .sidebar { width: 220px; }
+      .content { padding: 1.5rem; gap: 1.1rem; }
+      .auth-column { width: 260px; }
+    }
+
+    @media (max-width: 900px) {
+      body { flex-direction: column; }
+      .sidebar { width: 100%; min-height: auto; }
+      .content { flex-direction: column; }
+      .feed-column, .auth-column { max-width: 100%; width: 100%; }
+      .auth-column { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <div class="sidebar-logo">
+      <h1>ESCHOLAR</h1>
+    </div>
+    <nav class="sidebar-nav">
+      <a class="nav-item active" href="feed.html">Feed</a>
+      <a class="nav-item" href="create post.html">Create Post</a>
+      <a class="nav-item" href="my profile.html">My Profile</a>
+    </nav>
+  </div>
+
+  <div class="main-scroll">
+    <div class="content">
+      <div class="feed-column">
+        <h2 class="page-title">Blog Feed</h2>
+
+        <div class="feed-list">
+          <article class="post-card" id="post-1">
+            <div class="post-header">
+              <div class="post-header-left">
+                <img class="post-avatar" src="https://i.pravatar.cc/120?img=47" alt="Profile picture of Sophia Wanjiru" />
+                <div class="post-user">
+                  <span class="post-name">Sophia Wanjiru</span>
+                  <span class="post-meta">@sophiawanjiru • 2h ago</span>
+                </div>
+              </div>
+              <div class="post-header-actions">
+                <button class="subscribe-chip" type="button">Subscribe</button>
+                <div class="share-wrap">
+                  <button class="dots-btn share-toggle" type="button" aria-label="More actions">•••</button>
+                  <div class="share-menu">
+                    <button class="menu-item copy-link" type="button">
+                      <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.1 0l2.8-2.8a5 5 0 1 0-7.1-7.1L11.2 4"/><path d="M14 11a5 5 0 0 0-7.1 0l-2.8 2.8a5 5 0 0 0 7.1 7.1L12.8 20"/></svg>
+                      <span>Copy link</span>
+                    </button>
+                    <button class="menu-item save-image" type="button">
+                      <svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>
+                      <span>Save as image</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="post-content">Finished my digital illustration assignment and I am really proud of the color balance on this one.</p>
+            <img class="post-image" src="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?auto=format&fit=crop&w=900&q=80" alt="Colorful art desk setup" />
+            <div class="post-actions">
+              <button class="engage-btn" type="button" aria-label="Like">
+                <svg viewBox="0 0 24 24"><path d="M20.8 5.6a5.5 5.5 0 0 0-7.8 0L12 6.6l-1-1a5.5 5.5 0 0 0-7.8 7.8L12 22l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+                <span>375</span>
+              </button>
+              <button class="engage-btn" type="button" aria-label="Comment">
+                <svg viewBox="0 0 24 24"><path d="M7 18.5h-.2A4.8 4.8 0 0 1 2 13.7V9.8A4.8 4.8 0 0 1 6.8 5h10.4A4.8 4.8 0 0 1 22 9.8v3.9a4.8 4.8 0 0 1-4.8 4.8H11l-4 3v-3Z"/></svg>
+                <span>8</span>
+              </button>
+              <button class="engage-btn" type="button" aria-label="Repost">
+                <svg viewBox="0 0 24 24"><path d="M16 7h4V3M8 17H4v4"/><path d="M20 7h-9a5 5 0 0 0-5 5v1M4 17h9a5 5 0 0 0 5-5v-1"/></svg>
+                <span>13</span>
+              </button>
+              <button class="engage-btn" type="button" aria-label="Share">
+                <svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 14v3.5A3.5 3.5 0 0 0 8.5 21h7A3.5 3.5 0 0 0 19 17.5V14"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="post-card" id="post-2">
+            <div class="post-header">
+              <div class="post-header-left">
+                <img class="post-avatar" src="https://i.pravatar.cc/120?img=11" alt="Profile picture of Brian Otieno" />
+                <div class="post-user">
+                  <span class="post-name">Brian Otieno</span>
+                  <span class="post-meta">@brianotieno • 4h ago</span>
+                </div>
+              </div>
+              <div class="post-header-actions">
+                <button class="subscribe-chip" type="button">Subscribe</button>
+                <div class="share-wrap">
+                  <button class="dots-btn share-toggle" type="button" aria-label="More actions">•••</button>
+                  <div class="share-menu">
+                    <button class="menu-item copy-link" type="button">
+                      <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.1 0l2.8-2.8a5 5 0 1 0-7.1-7.1L11.2 4"/><path d="M14 11a5 5 0 0 0-7.1 0l-2.8 2.8a5 5 0 0 0 7.1 7.1L12.8 20"/></svg>
+                      <span>Copy link</span>
+                    </button>
+                    <button class="menu-item save-image" type="button">
+                      <svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>
+                      <span>Save as image</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="post-content">Study group in the library was productive today. Here is our quick whiteboard summary before exams.</p>
+            <img class="post-image" src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=80" alt="Study notes and whiteboard in a library" />
+            <div class="post-actions">
+              <button class="engage-btn" type="button" aria-label="Like">
+                <svg viewBox="0 0 24 24"><path d="M20.8 5.6a5.5 5.5 0 0 0-7.8 0L12 6.6l-1-1a5.5 5.5 0 0 0-7.8 7.8L12 22l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+                <span>121</span>
+              </button>
+              <button class="engage-btn" type="button" aria-label="Comment">
+                <svg viewBox="0 0 24 24"><path d="M7 18.5h-.2A4.8 4.8 0 0 1 2 13.7V9.8A4.8 4.8 0 0 1 6.8 5h10.4A4.8 4.8 0 0 1 22 9.8v3.9a4.8 4.8 0 0 1-4.8 4.8H11l-4 3v-3Z"/></svg>
+                <span>19</span>
+              </button>
+              <button class="engage-btn" type="button" aria-label="Repost">
+                <svg viewBox="0 0 24 24"><path d="M16 7h4V3M8 17H4v4"/><path d="M20 7h-9a5 5 0 0 0-5 5v1M4 17h9a5 5 0 0 0 5-5v-1"/></svg>
+                <span>6</span>
+              </button>
+              <button class="engage-btn" type="button" aria-label="Share">
+                <svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 14v3.5A3.5 3.5 0 0 0 8.5 21h7A3.5 3.5 0 0 0 19 17.5V14"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="post-card" id="post-3">
+            <div class="post-header">
+              <div class="post-header-left">
+                <img class="post-avatar" src="https://i.pravatar.cc/120?img=32" alt="Profile picture of Amina Noor" />
+                <div class="post-user">
+                  <span class="post-name">Amina Noor</span>
+                  <span class="post-meta">@aminanoor • 1d ago</span>
+                </div>
+              </div>
+              <div class="post-header-actions">
+                <button class="subscribe-chip" type="button">Subscribe</button>
+                <div class="share-wrap">
+                  <button class="dots-btn share-toggle" type="button" aria-label="More actions">•••</button>
+                  <div class="share-menu">
+                    <button class="menu-item copy-link" type="button">
+                      <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.1 0l2.8-2.8a5 5 0 1 0-7.1-7.1L11.2 4"/><path d="M14 11a5 5 0 0 0-7.1 0l-2.8 2.8a5 5 0 0 0 7.1 7.1L12.8 20"/></svg>
+                      <span>Copy link</span>
+                    </button>
+                    <button class="menu-item save-image" type="button">
+                      <svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>
+                      <span>Save as image</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="post-content">Captured this from our science fair prep session. Team energy is high and prototypes are coming together well.</p>
+            <img class="post-image" src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80" alt="Students collaborating around a science project" />
+            <div class="post-actions">
+              <button class="engage-btn" type="button" aria-label="Like">
+                <svg viewBox="0 0 24 24"><path d="M20.8 5.6a5.5 5.5 0 0 0-7.8 0L12 6.6l-1-1a5.5 5.5 0 0 0-7.8 7.8L12 22l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+                <span>204</span>
+              </button>
+              <button class="engage-btn" type="button" aria-label="Comment">
+                <svg viewBox="0 0 24 24"><path d="M7 18.5h-.2A4.8 4.8 0 0 1 2 13.7V9.8A4.8 4.8 0 0 1 6.8 5h10.4A4.8 4.8 0 0 1 22 9.8v3.9a4.8 4.8 0 0 1-4.8 4.8H11l-4 3v-3Z"/></svg>
+                <span>12</span>
+              </button>
+              <button class="engage-btn" type="button" aria-label="Repost">
+                <svg viewBox="0 0 24 24"><path d="M16 7h4V3M8 17H4v4"/><path d="M20 7h-9a5 5 0 0 0-5 5v1M4 17h9a5 5 0 0 0 5-5v-1"/></svg>
+                <span>15</span>
+              </button>
+              <button class="engage-btn" type="button" aria-label="Share">
+                <svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 14v3.5A3.5 3.5 0 0 0 8.5 21h7A3.5 3.5 0 0 0 19 17.5V14"/></svg>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <aside class="auth-column">
+        <div class="auth-card">
+          <h3>Welcome Back</h3>
+          <p>Sign in to join the conversation or create a new account if you are new here.</p>
+          <input class="auth-input" type="email" placeholder="Email address" />
+          <input class="auth-input" type="password" placeholder="Password" />
+          <button class="auth-btn login-btn" type="button">Log In</button>
+          <button class="auth-btn signup-btn" type="button">Sign Up</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+  <script>
+    const toggles = document.querySelectorAll('.share-toggle');
+    const closeMenus = () => {
+      document.querySelectorAll('.share-menu').forEach((m) => m.classList.remove('open'));
+    };
+
+    toggles.forEach((toggle) => {
+      toggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const menu = toggle.parentElement.querySelector('.share-menu');
+        const isOpen = menu.classList.contains('open');
+        closeMenus();
+        if (!isOpen) menu.classList.add('open');
+      });
+    });
+
+    document.querySelectorAll('.copy-link').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const post = btn.closest('.post-card');
+        const url = post && post.id ? `${window.location.origin}${window.location.pathname}#${post.id}` : window.location.href;
+        try {
+          await navigator.clipboard.writeText(url);
+          btn.querySelector('span').textContent = 'Link copied';
+          setTimeout(() => (btn.querySelector('span').textContent = 'Copy link'), 1200);
+        } catch (err) {
+          window.prompt('Copy this link:', url);
+        }
+        closeMenus();
+      });
+    });
+
+    document.querySelectorAll('.save-image').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const post = btn.closest('.post-card');
+        const img = post ? post.querySelector('.post-image') : null;
+        if (!img) return;
+        const a = document.createElement('a');
+        a.href = img.src;
+        a.download = 'post-image.jpg';
+        a.target = '_blank';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        closeMenus();
+      });
+    });
+
+    document.addEventListener('click', closeMenus);
+  </script>
+</body>
+</html>
+
