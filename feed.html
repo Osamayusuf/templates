@@ -11,8 +11,9 @@
     body {
       font-family: 'DM Sans', sans-serif;
       display: flex;
-      min-height: 100vh;
+      height: 100vh;
       background: #f4f3f0;
+      overflow: hidden;
     }
 
     .sidebar {
@@ -26,6 +27,7 @@
 
     .sidebar-logo {
       padding: 2rem 1.8rem 1.5rem;
+      background: #ff1a12;
       border-bottom: 1px solid rgba(255,255,255,0.08);
     }
 
@@ -60,13 +62,14 @@
     }
 
     .nav-item.active {
-      color: #ffffff;
+      color: #ff1a12;
       background: rgba(255,255,255,0.08);
-      border-left: 3px solid #6b8cff;
+      border-left: 3px solid #ff1a12;
     }
 
     .main-scroll {
       flex: 1;
+      height: 100vh;
       overflow-y: auto;
     }
 
@@ -155,22 +158,6 @@
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-    }
-
-    .subscribe-chip {
-      border: none;
-      background: transparent;
-      color: #ff9e2a;
-      font-size: 0.88rem;
-      font-weight: 500;
-      padding: 0.28rem 0.42rem;
-      border-radius: 6px;
-      cursor: pointer;
-      font-family: inherit;
-    }
-
-    .subscribe-chip:hover {
-      background: rgba(255, 158, 42, 0.1);
     }
 
     .dots-btn {
@@ -299,7 +286,7 @@
     .auth-column {
       width: 300px;
       position: sticky;
-      top: 1.5rem;
+      top: 2.5rem;
       align-self: flex-start;
       flex-shrink: 0;
     }
@@ -382,8 +369,9 @@
     }
 
     @media (max-width: 900px) {
-      body { flex-direction: column; }
+      body { flex-direction: column; height: auto; overflow: auto; }
       .sidebar { width: 100%; min-height: auto; }
+      .main-scroll { height: auto; overflow: visible; }
       .content { flex-direction: column; }
       .feed-column, .auth-column { max-width: 100%; width: 100%; }
       .auth-column { position: static; }
@@ -418,7 +406,6 @@
                 </div>
               </div>
               <div class="post-header-actions">
-                <button class="subscribe-chip" type="button">Subscribe</button>
                 <div class="share-wrap">
                   <button class="dots-btn share-toggle" type="button" aria-label="More actions">•••</button>
                   <div class="share-menu">
@@ -465,7 +452,6 @@
                 </div>
               </div>
               <div class="post-header-actions">
-                <button class="subscribe-chip" type="button">Subscribe</button>
                 <div class="share-wrap">
                   <button class="dots-btn share-toggle" type="button" aria-label="More actions">•••</button>
                   <div class="share-menu">
@@ -512,7 +498,6 @@
                 </div>
               </div>
               <div class="post-header-actions">
-                <button class="subscribe-chip" type="button">Subscribe</button>
                 <div class="share-wrap">
                   <button class="dots-btn share-toggle" type="button" aria-label="More actions">•••</button>
                   <div class="share-menu">
